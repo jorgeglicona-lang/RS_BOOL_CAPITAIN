@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dxic2kqq7t0c6"]
+
+[ext_resource type="PackedScene" uid="uid://cavpuo84uw5fi" path="res://Scene/jugador.tscn" id="1_6ba58"]
+[ext_resource type="Script" uid="uid://betn31tk1ngjd" path="res://Script/mundo.gd" id="1_fw4w5"]
+[ext_resource type="Script" uid="uid://7pp56gmdwrju" path="res://Script/parallax_background.gd" id="2_aou4a"]
+[ext_resource type="Script" uid="uid://2rtfbmav8erx" path="res://Script/spawner.gd" id="2_lgngo"]
+[ext_resource type="Texture2D" uid="uid://ck7wam8msdogr" path="res://Sprites/blue.png" id="3_5ckkb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_otwa2"]
+font_size = 60
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Mundo" type="Node2D" unique_id=1671547388]
+script = ExtResource("1_fw4w5")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=102361678]
+script = ExtResource("2_aou4a")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1157983620]
+motion_mirroring = Vector2(0, 1280)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=1475907789]
+texture_repeat = 2
+texture = ExtResource("3_5ckkb")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1000, 2000)
+
+[node name="Jugador" parent="." unique_id=1494775076 instance=ExtResource("1_6ba58")]
+position = Vector2(360, 1100)
+
+[node name="Spawner" type="Node2D" parent="." unique_id=351442623]
+script = ExtResource("2_lgngo")
+
+[node name="Timer" type="Timer" parent="Spawner" unique_id=2048370113]
+wait_time = 1.5
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=11536921]
+
+[node name="TextoPuntos" type="Label" parent="CanvasLayer" unique_id=517861989]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 83.0
+grow_horizontal = 2
+text = "0"
+label_settings = SubResource("LabelSettings_otwa2")
+
+[connection signal="timeout" from="Spawner/Timer" to="Spawner" method="crear_asteroide"]

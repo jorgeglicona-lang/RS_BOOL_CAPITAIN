@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bexqiw3cepq7t"]
+
+[ext_resource type="Script" uid="uid://dxqksl2yt0ke1" path="res://Script/Interfaz/game_over.gd" id="1_dubkg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_t1bet"]
+font_size = 50
+font_color = Color(0.99359614, 0.30222502, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dubkg"]
+font_size = 40
+font_color = Color(0.31527042, 0.75939804, 0.5673019, 1)
+
+[node name="GameOver" type="Control" unique_id=127598261]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dubkg")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1748117627]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.40392157)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2130729650]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -143.0
+offset_top = -34.5
+offset_right = 143.0
+offset_bottom = 34.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1112775571]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_t1bet")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelPuntaje" type="Label" parent="VBoxContainer" unique_id=1965437073]
+layout_mode = 2
+text = "Puntos: 0"
+label_settings = SubResource("LabelSettings_dubkg")
+horizontal_alignment = 1
+
+[node name="BotonReintentar" type="Button" parent="VBoxContainer" unique_id=69530193]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "RESTART"
+
+[node name="BotonMenu" type="Button" parent="VBoxContainer" unique_id=1436483389]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "MENU PRINCIPAL"
+
+[connection signal="pressed" from="VBoxContainer/BotonReintentar" to="." method="_on_boton_reintentar_pressed"]
+[connection signal="pressed" from="VBoxContainer/BotonMenu" to="." method="_on_boton_menu_pressed"]

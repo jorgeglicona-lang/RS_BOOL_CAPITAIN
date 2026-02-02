@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cavpuo84uw5fi"]
+
+[ext_resource type="Texture2D" uid="uid://d1gqw3dyj7ys6" path="res://Sprites/playerShip1_blue.png" id="1_16k11"]
+[ext_resource type="Script" uid="uid://cu1ea2wmewjko" path="res://Script/jugador.gd" id="1_omvyu"]
+
+[node name="Jugador" type="CharacterBody2D" unique_id=1494775076 groups=["jugador"]]
+script = ExtResource("1_omvyu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1487223113]
+texture = ExtResource("1_16k11")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=2115982576]
+polygon = PackedVector2Array(7, -37, -8, -37, -12, -13, -35, 1, -40, -1, -45, -8, -50, -6, -47, 24, -44, 25, -42, 21, -14, 27, -8, 37, 8, 37, 13, 28, 41, 22, 44, 25, 48, 25, 50, -4, 45, -8, 40, -1, 35, 2, 12, -12)
+
+[node name="Boquilla" type="Marker2D" parent="." unique_id=1697303784]
+position = Vector2(0, -38)

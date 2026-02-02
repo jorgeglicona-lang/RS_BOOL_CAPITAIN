@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b87qyd0e8gl4d"]
+
+[ext_resource type="Script" uid="uid://cekoyiivemqkk" path="res://Script/asteroide.gd" id="1_3pxu8"]
+[ext_resource type="Texture2D" uid="uid://b7qxjb2uaa7m7" path="res://Sprites/meteorBrown_big1.png" id="1_dvfjc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3pxu8"]
+radius = 42.190044
+
+[node name="Asteroide" type="Area2D" unique_id=1403118005]
+script = ExtResource("1_3pxu8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1138739704]
+texture = ExtResource("1_dvfjc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1994858365]
+shape = SubResource("CircleShape2D_3pxu8")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
